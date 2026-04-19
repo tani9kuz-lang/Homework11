@@ -1,16 +1,27 @@
 import java.util.Arrays;
+import java.util.Objects;
 
 public class Order {
-    String customer;
-    Product[] basket;
+    private final String customer;
+    private final Product[] basket;
 
-    public Order ( String customer, Product basket){
+    public Order(String customer, Product[] basket) {
         this.customer = customer;
-        this.basket = new Product[3];
+        this.basket = basket;
     }
 
     @Override
     public String toString() {
-        return "Customer: " + this.customer + Arrays.toString(basket);
+        return "Покупатель: " + customer + ", корзина " + Arrays.toString(basket);
+    }
+
+    @Override
+    public  boolean equals(Object o){
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        Order order = (Order) o;
+        return Objects.equals(customer, order.customer) && Arrays.equals(basket, order.basket);
     }
 }

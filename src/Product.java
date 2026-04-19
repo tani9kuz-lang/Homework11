@@ -1,10 +1,10 @@
 import java.util.Objects;
 
 public class Product {
-    int id;
-    String name;
-    int price;
-    String category;
+    private final  int id;
+    private final  String name;
+    private final  int price;
+    private final  String category;
 
     public Product(int id, String name, int price, String category) {
         this.id = id;
@@ -15,7 +15,7 @@ public class Product {
 
     @Override
     public String toString() {
-        return "Артикул: " + this.id + ", Название: " + this.name + ", Цена: " + this.price + ", Категория: " + this.category;
+        return "Товар [Артикул: " + this.id + ", Название: " + this.name + ", Цена: " + this.price + ", Категория: " + this.category + "]";
     }
 
     @Override
